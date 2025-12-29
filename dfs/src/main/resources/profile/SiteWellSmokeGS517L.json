@@ -1,0 +1,31 @@
+{
+  "GS517L": [
+    {
+      "fieldName": "蜂鸣器设置",
+      "fieldValue": [
+        {
+          "attrName": "蜂鸣器开关",
+          "attrValue": "silenceMode",
+          "value": "0",
+          "attrMin": null,
+          "attrMax": null,
+          "valueRange": [
+            {
+              "name": "保留",
+              "value": "0"
+            },
+            {
+              "name": "打开",
+              "value": "26"
+            },
+            {
+              "name": "关闭",
+              "value": "24"
+            }
+          ],
+          "unit": null
+        }
+      ]
+    }
+  ]
+}

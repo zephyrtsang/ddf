@@ -1,0 +1,2 @@
+org.springframework.boot.SpringApplicationRunListener=com.yelink.dfs.config.CustomApplicationListener
+org.springframework.boot.autoconfigure.EnableAutoConfiguration=com.asyncexcel.core.exporter.DynamicExcelPropertyHandler

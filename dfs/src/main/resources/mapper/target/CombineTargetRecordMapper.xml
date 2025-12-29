@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.yelink.dfs.mapper.target.CombineTargetRecordMapper">
+
+	<resultMap id="BaseResultMap" type="com.yelink.dfs.entity.target.CombineTargetRecordEntity">
+		    <result column="id" property="id" />
+		    <result column="device_id" property="deviceId" />
+		    <result column="combine_target_name" property="combineTargetName" />
+		    <result column="combine_target" property="combineTarget" />
+		    <result column="key_target" property="keyTarget" />
+		    <result column="key_target_name" property="keyTargetName" />
+		    <result column="key_value" property="keyValue" />
+		    <result column="related_target" property="relatedTarget" />
+		    <result column="related_target_name" property="relatedTargetName" />
+		    <result column="related_value" property="relatedValue" />
+		    <result column="key_record_time" property="keyRecordTime" />
+		    <result column="related_record_time" property="relatedRecordTime" />
+		    <result column="time" property="time" />
+	</resultMap>
+
+	<sql id="select_content">
+				<if test="e.id != null and e.id != '' ">
+					AND t.id = #{e.id}
+				</if>
+				<if test="e.deviceId != null and e.deviceId != '' ">
+					AND t.device_id = #{e.deviceId}
+				</if>
+				<if test="e.keyTarget != null and e.keyTarget != '' ">
+					AND t.key_target = #{e.keyTarget}
+				</if>
+				<if test="e.combineTargetName != null and e.combineTargetName != '' ">
+					AND t.combine_target_name = #{e.combineTargetName}
+				</if>
+				<if test="e.combineTarget != null and e.combineTarget != '' ">
+					AND t.combine_target = #{e.combineTarget}
+				</if>
+				<if test="e.keyTargetName != null and e.keyTargetName != '' ">
+					AND t.key_target_name = #{e.keyTargetName}
+				</if>
+				<if test="e.keyValue != null and e.keyValue != '' ">
+					AND t.key_value = #{e.keyValue}
+				</if>
+				<if test="e.relatedTarget != null and e.relatedTarget != '' ">
+					AND t.related_target = #{e.relatedTarget}
+				</if>
+				<if test="e.relatedTargetName != null and e.relatedTargetName != '' ">
+					AND t.related_target_name = #{e.relatedTargetName}
+				</if>
+				<if test="e.relatedValue != null and e.relatedValue != '' ">
+					AND t.related_value = #{e.relatedValue}
+				</if>
+				<if test="e.time != null and e.time != '' ">
+					AND t.time = #{e.time}
+				</if>
+				<if test="e.keyRecordTime != null and e.keyRecordTime != '' ">
+					AND t.key_record_time = #{e.keyRecordTime}
+				</if>
+				<if test="e.relatedRecordTime != null and e.relatedRecordTime != '' ">
+					AND t.related_record_time = #{e.relatedRecordTime}
+				</if>
+	</sql>
+
+</mapper>

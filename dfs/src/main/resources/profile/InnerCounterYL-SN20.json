@@ -1,0 +1,63 @@
+{
+  "YL-CTR001LRA": [
+    {
+      "fieldName": "计数值设置",
+      "fieldValue": [
+        {
+          "attrType": "radio",
+          "attrName": "清空计数值",
+          "attrValue": "reset",
+          "value": 0,
+          "attrMin": null,
+          "attrMax": null,
+          "valueRange": [
+            {
+              "name": "否",
+              "value": 0
+            },
+            {
+              "name": "是",
+              "value": 1
+            }
+          ],
+          "unit": null
+        }
+      ]
+    },
+    {
+      "fieldName": "上报设置",
+      "fieldValue": [
+        {
+          "attrName": "上报方式",
+          "attrValue": "report",
+          "value": 1,
+          "attrMin": null,
+          "attrMax": null,
+          "attrType": "radio",
+          "unit": null,
+          "valueRange": [
+            {
+              "name": "按周期上报",
+              "value": 1,
+              "extValue": {
+                "attrName": "周期",
+                "attrValue": "period",
+                "value": "60",
+                "attrMin": 60,
+                "attrMax": 6000,
+                "unit": "秒(s)",
+                "attrType": "text",
+                "valueRange": []
+              }
+            },
+            {
+              "name": "按过次上报",
+              "value": 2,
+              "extValue": null
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

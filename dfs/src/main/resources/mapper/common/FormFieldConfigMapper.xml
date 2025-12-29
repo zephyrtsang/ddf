@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.yelink.dfs.mapper.common.config.FormFieldConfigMapper">
+
+    <insert id="addField">
+        <foreach item="item" collection="insertDTOS">
+            call proc_add_form_field_module(#{item.fullPathCode}, #{item.fieldCode}, #{item.fieldName}, #{item.moduleCode});
+        </foreach>
+    </insert>
+
+    <insert id="batchAddMaterialBaseField">
+        call proc_add_form_field_module(#{fullPathCode}, 'name', '物料名称', 'materialBaseField');
+        call proc_add_form_field_module(#{fullPathCode}, 'sortName', '物料分类', 'materialBaseField');
+        call proc_add_form_field_module(#{fullPathCode}, 'typeName', '物料类型', 'materialBaseField');
+        call proc_add_form_field_module(#{fullPathCode}, 'state', '物料状态', 'materialBaseField');
+        call proc_add_form_field_module(#{fullPathCode}, 'comp', '物料单位', 'materialBaseField');
+        call proc_add_form_field_module(#{fullPathCode}, 'level', '物料等级', 'materialBaseField');
+        call proc_add_form_field_module(#{fullPathCode}, 'version', '物料版本', 'materialBaseField');
+        call proc_add_form_field_module(#{fullPathCode}, 'isBatchMag', '物料是否按批次管理', 'materialBaseField');
+        call proc_add_form_field_module(#{fullPathCode}, 'isSupportCodeManage', '物料是否按流水码管理', 'materialBaseField');
+        call proc_add_form_field_module(#{fullPathCode}, 'isAuxiliaryMaterial', '物料是否辅料', 'materialBaseField');
+        call proc_add_form_field_module(#{fullPathCode}, 'isDoubleUnit', '物料是否为双单位', 'materialBaseField');
+        call proc_add_form_field_module(#{fullPathCode}, 'editorName', '物料编制人', 'materialBaseField');
+        call proc_add_form_field_module(#{fullPathCode}, 'createByNickname', '物料创建人', 'materialBaseField');
+        call proc_add_form_field_module(#{fullPathCode}, 'createTime', '物料创建时间', 'materialBaseField');
+        call proc_add_form_field_module(#{fullPathCode}, 'updateByName', '物料更新人', 'materialBaseField');
+        call proc_add_form_field_module(#{fullPathCode}, 'updateTime', '物料更新时间', 'materialBaseField');
+        call proc_add_form_field_module(#{fullPathCode}, 'unit', '物料计量单位', 'materialBaseField');
+        call proc_add_form_field_module(#{fullPathCode}, 'qualityLevel', '物料质量等级', 'materialBaseField');
+        call proc_add_form_field_module(#{fullPathCode}, 'unitNumerator', '物料计量系数分子', 'materialBaseField');
+        call proc_add_form_field_module(#{fullPathCode}, 'unitDenominator', '物料计量系数分母', 'materialBaseField');
+        call proc_add_form_field_module(#{fullPathCode}, 'standard', '物料规格', 'materialBaseField');
+        call proc_add_form_field_module(#{fullPathCode}, 'remark', '物料备注', 'materialBaseField');
+        call proc_add_form_field_module(#{fullPathCode}, 'drawingNumber', '图号', 'materialBaseField');
+        call proc_add_form_field_module(#{fullPathCode}, 'materialPrice', '物料单价', 'materialBaseField');
+        call proc_add_form_field_module(#{fullPathCode}, 'loseRate', '损耗率', 'materialBaseField');
+        call proc_add_form_field_module(#{fullPathCode}, 'rawMaterial', '材质', 'materialBaseField');
+        call proc_add_form_field_module(#{fullPathCode}, 'nameEnglish', '物料英文名称', 'materialBaseField');
+        call proc_add_form_field_module(#{fullPathCode}, 'minimumProductionLot', '最小生产批量', 'materialBaseField');
+        call proc_add_form_field_module(#{fullPathCode}, 'factoryModel', '工厂型号', 'materialBaseField');
+        call proc_add_form_field_module(#{fullPathCode}, 'customFieldOne', '扩展字段1', 'materialExtendField');
+        call proc_add_form_field_module(#{fullPathCode}, 'customFieldTwo', '扩展字段2', 'materialExtendField');
+        call proc_add_form_field_module(#{fullPathCode}, 'customFieldThree', '扩展字段3', 'materialExtendField');
+        call proc_add_form_field_module(#{fullPathCode}, 'customFieldFour', '扩展字段4', 'materialExtendField');
+        call proc_add_form_field_module(#{fullPathCode}, 'customFieldFive', '扩展字段5', 'materialExtendField');
+        call proc_add_form_field_module(#{fullPathCode}, 'customFieldSix', '扩展字段6', 'materialExtendField');
+        call proc_add_form_field_module(#{fullPathCode}, 'customFieldSeven', '扩展字段7', 'materialExtendField');
+        call proc_add_form_field_module(#{fullPathCode}, 'customFieldEight', '扩展字段8', 'materialExtendField');
+        call proc_add_form_field_module(#{fullPathCode}, 'customFieldNine', '扩展字段9', 'materialExtendField');
+        call proc_add_form_field_module(#{fullPathCode}, 'customFieldTen', '扩展字段10', 'materialExtendField');
+        call proc_add_form_field_module(#{fullPathCode}, 'customFieldEleven', '扩展字段11', 'materialExtendField');
+    </insert>
+</mapper>

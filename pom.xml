@@ -1,0 +1,332 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>3.5.3</version>
+        <relativePath/> <!-- lookup parent from repository -->
+    </parent>
+    <groupId>com.yelink.dfs.parent</groupId>
+    <artifactId>dfs-total</artifactId>
+    <version>1.0</version>
+    <packaging>pom</packaging>
+    <name>dfs-total</name>
+    <description>智能制造系统</description>
+
+
+    <properties>
+        <maven.compiler.source>21</maven.compiler.source> <!-- 设置Java源代码兼容性 -->
+        <maven.compiler.target>21</maven.compiler.target> <!-- 设置编译的目标JVM版本 -->
+        <java.version>21</java.version>
+        <revision>1.0</revision>
+        <spring-cloud.version>2025.0.0</spring-cloud.version>
+        <asyncexcel.core.version>5.0.0</asyncexcel.core.version>
+        <mybatis-plus.version>3.5.12</mybatis-plus.version>
+        <dynamic-datasource.version>4.3.1</dynamic-datasource.version>
+        <jaxb.version>4.0.0</jaxb.version>
+        <redisson.version>3.50.0</redisson.version>
+        <junrar.version>0.7</junrar.version>
+        <nacos-discovery.version>2023.0.3.2</nacos-discovery.version>
+        <fastjson.version>1.2.83</fastjson.version>
+        <onlyoffice.version>0.0.5</onlyoffice.version>
+        <netflix.archaius.version>0.7.6</netflix.archaius.version>
+        <uap-java.version>1.6.1</uap-java.version>
+        <Knife4j.version>2.0.7</Knife4j.version>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
+        <yelink.filter.version>1.0.10</yelink.filter.version>
+        <yelink.operlog.version>1.0.15</yelink.operlog.version>
+        <yelink.codegen.version>1.0.0</yelink.codegen.version>
+        <com.google.guava>33.4.8-jre</com.google.guava>
+        <commons-io.version>2.18.0</commons-io.version>
+    </properties>
+
+    <dependencyManagement>
+        <dependencies>
+            <dependency>
+                <groupId>com.yelink.dfs</groupId>
+                <artifactId>dfs-common</artifactId>
+                <version>1.0</version>
+            </dependency>
+            <dependency>
+                <groupId>org.springframework.cloud</groupId>
+                <artifactId>spring-cloud-dependencies</artifactId>
+                <version>${spring-cloud.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+
+            <dependency>
+                <groupId>com.baomidou</groupId>
+                <artifactId>mybatis-plus-spring-boot3-starter</artifactId>
+                <version>${mybatis-plus.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.baomidou</groupId>
+                <artifactId>mybatis-plus-bom</artifactId>
+                <version>${mybatis-plus.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+            <!-- jdk 11+ 引入可选模块 分页插件-->
+            <dependency>
+                <groupId>com.baomidou</groupId>
+                <artifactId>mybatis-plus-jsqlparser</artifactId>
+                <version>${mybatis-plus.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.baomidou</groupId>
+                <artifactId>dynamic-datasource-spring-boot3-starter</artifactId>
+                <version>${dynamic-datasource.version}</version>
+            </dependency>
+            <!-- Jakarta XML Binding API -->
+            <dependency>
+                <groupId>jakarta.xml.bind</groupId>
+                <artifactId>jakarta.xml.bind-api</artifactId>
+                <version>${jaxb.version}</version>
+            </dependency>
+
+            <!-- JAXB 运行时实现 -->
+            <dependency>
+                <groupId>com.sun.xml.bind</groupId>
+                <artifactId>jaxb-impl</artifactId>
+                <version>${jaxb.version}</version>
+                <scope>runtime</scope>
+            </dependency>
+
+            <!-- JAXB 核心 -->
+            <dependency>
+                <groupId>com.sun.xml.bind</groupId>
+                <artifactId>jaxb-core</artifactId>
+                <version>${jaxb.version}</version>
+            </dependency>
+
+            <!-- 可选：如果使用JAXB注解 -->
+            <dependency>
+                <groupId>org.glassfish.jaxb</groupId>
+                <artifactId>jaxb-runtime</artifactId>
+                <version>${jaxb.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>org.redisson</groupId>
+                <artifactId>redisson-spring-data-35</artifactId>
+                <version>${redisson.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.yelink.office3</groupId>
+                <artifactId>onlyoffice-springboot-starter</artifactId>
+                <version>${onlyoffice.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.asyncexcel</groupId>
+                <artifactId>async-excel-core</artifactId>
+                <version>${asyncexcel.core.version}</version>
+                <scope>compile</scope>
+            </dependency>
+            <dependency>
+                <groupId>com.alibaba</groupId>
+                <artifactId>fastjson</artifactId>
+                <version>${fastjson.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>com.netflix.archaius</groupId>
+                <artifactId>archaius-core</artifactId>
+                <version>${netflix.archaius.version}</version>
+            </dependency>
+            <!--解压RAR-->
+            <dependency>
+                <groupId>com.github.junrar</groupId>
+                <artifactId>junrar</artifactId>
+                <version>${junrar.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.asyncexcel</groupId>
+                <artifactId>async-excel-springboot-starter</artifactId>
+                <version>${asyncexcel.core.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.alibaba.cloud</groupId>
+                <artifactId>spring-cloud-starter-alibaba-nacos-discovery</artifactId>
+                <version>${nacos-discovery.version}</version>
+            </dependency>
+            <!--     企业微信编码解码,版本要1.14以上       -->
+            <dependency>
+                <groupId>commons-codec</groupId>
+                <artifactId>commons-codec</artifactId>
+                <version>1.15</version>
+            </dependency>
+            <dependency>
+                <groupId>com.yelink</groupId>
+                <artifactId>yelink-filter</artifactId>
+                <!-- 目前是1.0.0 -->
+                <version>${yelink.filter.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.yelink</groupId>
+                <artifactId>yelink-operlog</artifactId>
+                <version>${yelink.operlog.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.yelink</groupId>
+                <artifactId>yelink-codegen</artifactId>
+                <version>${yelink.codegen.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.google.guava</groupId>
+                <artifactId>guava</artifactId>
+                <version>${com.google.guava}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.github.ua-parser</groupId>
+                <artifactId>uap-java</artifactId>
+                <version>${uap-java.version}</version>
+            </dependency>
+            <!-- Apache Commons IO 版本管理 -->
+            <dependency>
+                <groupId>commons-io</groupId>
+                <artifactId>commons-io</artifactId>
+                <version>${commons-io.version}</version>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
+
+    <dependencies>
+        <dependency>
+            <groupId>org.projectlombok</groupId>
+            <artifactId>lombok</artifactId>
+            <optional>true</optional>
+        </dependency>
+        <dependency>
+            <groupId>com.alibaba.cloud</groupId>
+            <artifactId>spring-cloud-starter-alibaba-nacos-discovery</artifactId>
+            <exclusions>
+                <exclusion>
+                    <groupId>com.alibaba.nacos</groupId>
+                    <artifactId>nacos-logback-adapter-12</artifactId>
+                </exclusion>
+                <exclusion>
+                    <groupId>com.alibaba.nacos</groupId>
+                    <artifactId>logback-adapter</artifactId>
+                </exclusion>
+            </exclusions>
+        </dependency>
+    </dependencies>
+
+    <modules>
+        <module>dfs</module>
+        <module>dfs-common</module>
+    </modules>
+
+    <repositories>
+        <repository>
+            <id>aliyun</id>
+            <url>https://maven.aliyun.com/repository/public</url>
+            <releases>
+                <enabled>true</enabled>
+            </releases>
+            <snapshots>
+                <enabled>false</enabled>
+            </snapshots>
+        </repository>
+
+        <repository>
+            <id>yelink-maven</id>
+            <name>yelink-maven</name>
+            <url>https://maven.yelinksaas.com/repository/maven-releases/</url>
+        </repository>
+    </repositories>
+
+
+    <licenses>
+        <!-- Apache许可证 -->
+        <license>
+            <name>The Apache Software License, Version 2.0</name>
+            <url>http://www.apache.org/licenses/LICENSE-2.0.txt</url>
+        </license>
+    </licenses>
+
+    <!-- 开发者信息 -->
+    <developers>
+        <developer>
+            <name>yelink</name>
+            <email>yelink@yelink.com</email>
+            <url>https://gitee.com</url>
+        </developer>
+    </developers>
+
+
+    <distributionManagement>
+        <repository>
+            <id>yelink-maven-releases</id>
+            <name>yelink-maven-releases</name>
+            <url>https://maven.yelinksaas.com/repository/maven-releases/</url>
+        </repository>
+        <snapshotRepository>
+            <id>yelink-maven-snapshots</id>
+            <name>yelink-maven-snapshots</name>
+            <url>https://maven.yelinksaas.com/repository/maven-snapshots/</url>
+        </snapshotRepository>
+    </distributionManagement>
+
+
+
+    <profiles>
+        <profile>
+            <id>release</id>
+            <activation>
+                <activeByDefault>true</activeByDefault>
+            </activation>
+            <build>
+                <plugins>
+                    <plugin>
+                        <groupId>org.apache.maven.plugins</groupId>
+                        <artifactId>maven-surefire-plugin</artifactId>
+                        <configuration>
+<!--                            <forkMode>once</forkMode>-->
+                            <argLine>-Dfile.encoding=UTF-8</argLine>
+                        </configuration>
+                    </plugin>
+                    <!-- 要生成Javadoc和Source jar文件，您必须配置javadoc和源Maven插件 -->
+                    <plugin>
+                        <groupId>org.apache.maven.plugins</groupId>
+                        <artifactId>maven-source-plugin</artifactId>
+                        <version>3.2.1</version>
+                        <executions>
+                            <execution>
+                                <id>attach-sources</id>
+                                <goals>
+                                    <goal>jar-no-fork</goal>
+                                </goals>
+                            </execution>
+                        </executions>
+                    </plugin>
+                    <!--<plugin>
+                        <groupId>org.apache.maven.plugins</groupId>
+                        <artifactId>maven-javadoc-plugin</artifactId>
+                        <configuration>
+                            <charset>UTF-8</charset>&lt;!&ndash; utf-8读取文件 &ndash;&gt;
+                            <encoding>UTF-8</encoding>&lt;!&ndash; utf-8进行编码代码 &ndash;&gt;
+                            <docencoding>UTF-8</docencoding>&lt;!&ndash; utf-8进行编码文档 &ndash;&gt;
+                        </configuration>
+                        <executions>
+                            <execution>
+                                <phase>package</phase>
+                                <goals>
+                                    <goal>jar</goal>
+                                </goals>
+                                <configuration>
+                                    <doclint>none</doclint>
+                                </configuration>
+                            </execution>
+                        </executions>
+                    </plugin>-->
+                </plugins>
+            </build>
+        </profile>
+    </profiles>
+</project>

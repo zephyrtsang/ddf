@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.yelink.dfs.mapper.target.TargetStatusFormulaMapper">
+    <resultMap id="BaseResultMap" type="com.yelink.dfs.entity.target.TargetStatusFormulaEntity">
+        <result column="target_status_formula_id" property="targetStatusFormulaId"/>
+        <result column="target_name" property="targetName"/>
+        <result column="target_device_status" property="targetDeviceStatus"/>
+        <result column="operator" property="operator"/>
+        <result column="target_value_one" property="targetValueOne"/>
+        <result column="target_value_two" property="targetValueTwo"/>
+        <result column="target_relation" property="targetRelation"/>
+        <result column="target_id" property="targetId"/>
+        <result column="model_id" property="modelId"/>
+    </resultMap>
+    <sql id="select_content">
+        <if test="e.targetStatusFormulaId != null and e.targetStatusFormulaId != '' ">
+            AND t.target_status_formula_id = #{e.targetStatusFormulaId}
+        </if>
+        <if test="e.targetName != null and e.targetName != '' ">
+            AND t.target_name = #{e.targetName}
+        </if>
+        <if test="e.targetDeviceStatus != null and e.targetDeviceStatus != '' ">
+            AND t.target_device_status = #{e.targetDeviceStatus}
+        </if>
+        <if test="e.operator != null and e.operator != '' ">
+            AND t.operator = #{e.operator}
+        </if>
+        <if test="e.targetValueOne != null and e.targetValueOne != '' ">
+            AND t.target_value_one = #{e.targetValueOne}
+        </if>
+        <if test="e.targetValueTwo != null and e.targetValueTwo != '' ">
+            AND t.target_value_two = #{e.targetValueTwo}
+        </if>
+        <if test="e.targetRelation != null and e.targetRelation != '' ">
+            AND t.target_relation = #{e.targetRelation}
+        </if>
+        <if test="e.targetId != null and e.targetId != '' ">
+            AND t.target_id = #{e.targetId}
+        </if>
+        <if test="e.modelId != null and e.modelId != '' ">
+            AND t.model_id = #{e.modelId}
+        </if>
+    </sql>
+</mapper>

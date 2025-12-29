@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.yelink.dfs.mapper.TargetInstanceCollectMapper">
+
+    <resultMap id="BaseResultMap" type="com.yelink.dfs.entity.target.TargetInstanceCollectEntity">
+        <result column="target_instance_collect_id" property="targetInstanceCollectId"/>
+        <result column="target_model_id" property="targetModelId"/>
+        <result column="instance_id" property="instanceId"/>
+        <result column="model_id" property="modelId"/>
+        <result column="collect_id" property="collectId"/>
+        <result column="collect_name" property="collectName"/>
+        <result column="collect_code" property="collectCode"/>
+        <result column="collect_type" property="collectType"/>
+    </resultMap>
+
+
+    <sql id="select_content">
+        <if test="e.targetInstanceCollectId != null and e.targetInstanceCollectId != '' ">
+            AND t.target_instance_collect_id = #{e.targetInstanceCollectId}
+        </if>
+        <if test="e.targetModelId != null and e.targetModelId != '' ">
+            AND t.target_model_id = #{e.targetModelId}
+        </if>
+        <if test="e.instanceId != null and e.instanceId != '' ">
+            AND t.instance_id = #{e.instanceId}
+        </if>
+        <if test="e.modelId != null and e.modelId != '' ">
+            AND t.model_id = #{e.modelId}
+        </if>
+        <if test="e.collectId != null and e.collectId != '' ">
+            AND t.collect_id = #{e.collectId}
+        </if>
+        <if test="e.collectName != null and e.collectName != '' ">
+            AND t.collect_name = #{e.collectName}
+        </if>
+        <if test="e.collectCode != null and e.collectCode != '' ">
+            AND t.collect_code = #{e.collectCode}
+        </if>
+        <if test="e.collectType != null and e.collectType != '' ">
+            AND t.collect_type = #{e.collectType}
+        </if>
+    </sql>
+
+</mapper>

@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.yelink.dfs.mapper.target.metrics.MetricsValuationCalMapper">
+
+
+    <select id="reportUserPage" resultType="com.yelink.dfs.entity.valuation.vo.ValuationReportUserVO">
+        SELECT
+            date_format(record_date, '%Y-%m') AS `month`,
+            sum( cal_count ) AS `cal_count`,
+            sum( cal_duration_h ) AS `cal_duration_h`,
+            sum( audit_count ) AS `audit_count`,
+            sum( audit_duration_h ) AS `audit_duration_h`,
+            sum( valuation ) AS `valuation`,
+            username
+        FROM
+            dfs_metrics_valuation_cal
+        <include refid="selectDTOSql" />
+        GROUP BY
+            username,
+            date_format(record_date, '%Y-%m')
+        ORDER BY record_date desc
+
+    </select>
+
+    <select id="reportWorkCenterPage" resultType="com.yelink.dfs.entity.valuation.vo.ValuationReportWorkCenterVO">
+        SELECT
+        date_format(record_date, '%Y-%m') AS `month`,
+        sum( cal_count ) AS `cal_count`,
+        sum( cal_duration_h ) AS `cal_duration_h`,
+        sum( audit_count ) AS `audit_count`,
+        sum( audit_duration_h ) AS `audit_duration_h`,
+        sum( valuation ) AS `valuation`,
+        count(DISTINCT username) AS `manCount`,
+        work_center_id AS `workCenterId`
+        FROM
+        dfs_metrics_valuation_cal
+        <include refid="selectDTOSql" />
+        GROUP BY
+        work_center_id,
+        date_format(record_date, '%Y-%m')
+        ORDER BY record_date desc
+    </select>
+
+    <sql id="selectDTOSql" >
+        <where>
+            <if test="dto.materialCodes != null and dto.materialCodes.size() > 0 ">
+                AND material_code in
+                <foreach item="item" collection="dto.materialCodes" separator="," open="(" close=")" index="">
+                    #{item}
+                </foreach>
+            </if>
+            <if test="dto.usernames != null and dto.usernames.size() > 0 ">
+                AND username in
+                <foreach item="item" collection="dto.usernames" separator="," open="(" close=")" index="">
+                    #{item}
+                </foreach>
+            </if>
+            <if test="dto.workCenterIdList != null and dto.workCenterIdList.size() > 0 ">
+                AND work_center_id in
+                <foreach item="item" collection="dto.workCenterIdList" separator="," open="(" close=")" index="">
+                    #{item}
+                </foreach>
+            </if>
+            <if test="dto.lineIdList != null and dto.lineIdList.size() > 0 ">
+                AND line_id in
+                <foreach item="item" collection="dto.lineIdList" separator="," open="(" close=")" index="">
+                    #{item}
+                </foreach>
+            </if>
+            <if test="dto.startRecordDate != null">
+                AND record_date <![CDATA[ >= ]]> #{dto.startRecordDate}
+            </if>
+            <if test="dto.endRecordDate != null">
+                AND record_date <![CDATA[ <= ]]> #{dto.endRecordDate}
+            </if>
+        </where>
+    </sql>
+
+    <select id="pageV2" resultType="com.yelink.dfs.entity.target.metrics.MetricsValuationCalEntity">
+        select valuationCal.* from dfs_metrics_valuation_cal valuationCal
+        <if test="sql != null and sql != ''">
+            ${sql}
+        </if>
+    </select>
+
+</mapper>

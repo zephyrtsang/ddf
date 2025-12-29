@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.yelink.dfs.mapper.target.TargetThresholdMapper">
+
+    <resultMap id="BaseResultMap" type="com.yelink.dfs.entity.target.TargetThresholdEntity">
+        <result column="id" property="id"/>
+        <result column="model_id" property="modelId"/>
+        <result column="model_type" property="modelType"/>
+        <result column="target_model_id" property="targetModelId"/>
+        <result column="target_name" property="targetName"/>
+        <result column="upper_limit" property="upperLimit"/>
+        <result column="lower_limit" property="lowerLimit"/>
+        <result column="reference_value" property="referenceValue"/>
+        <result column="instance_id" property="instanceId"/>
+        <result column="is_instance_setting" property="isInstanceSetting"/>
+    </resultMap>
+
+
+    <sql id="select_content">
+        <if test="e.id != null and e.id != '' ">
+            AND t.id = #{e.id}
+        </if>
+        <if test="e.modelId != null and e.modelId != '' ">
+            AND t.model_id = #{e.modelId}
+        </if>
+        <if test="e.modelType != null and e.modelType != '' ">
+            AND t.model_type = #{e.modelType}
+        </if>
+        <if test="e.targetModelId != null and e.targetModelId != '' ">
+            AND t.target_model_id = #{e.targetModelId}
+        </if>
+        <if test="e.targetName != null and e.targetName != '' ">
+            AND t.target_name = #{e.targetName}
+        </if>
+        <if test="e.upperLimit != null and e.upperLimit != '' ">
+            AND t.upper_limit = #{e.upperLimit}
+        </if>
+        <if test="e.lowerLimit != null and e.lowerLimit != '' ">
+            AND t.lower_limit = #{e.lowerLimit}
+        </if>
+        <if test="e.referenceValue != null and e.referenceValue != '' ">
+            AND t.reference_value = #{e.referenceValue}
+        </if>
+        <if test="e.instanceId != null and e.instanceId != '' ">
+            AND t.instance_id = #{e.instanceId}
+        </if>
+        <if test="e.isInstanceSetting != null and e.isInstanceSetting != '' ">
+            AND t.is_instance_setting = #{e.isInstanceSetting}
+        </if>
+    </sql>
+
+</mapper>

@@ -1,0 +1,187 @@
+{
+  "ARCM300D-Z-2G": [
+    {
+      "fieldName": "漏电流保护阈值设置",
+      "fieldValue": [
+        {
+          "attrName": "漏电流保护阈值",
+          "attrValue": "leakCurrentProtectionThreshold",
+          "attrType": "text",
+          "value": 300,
+          "attrMin": 20,
+          "attrMax": 1000,
+          "valueRange": [],
+          "unit": "mA"
+        }
+      ]
+    },
+    {
+      "fieldName": "三相线缆温度报警阈值设置",
+      "fieldValue": [
+        {
+          "attrName": "温度1报警阈值",
+          "attrValue": "temperatur1ProtectionThreshold",
+          "attrType": "text",
+          "value": 60,
+          "attrMin": 45,
+          "attrMax": 140,
+          "valueRange": [],
+          "unit": "℃"
+        },
+        {
+          "attrName": "温度2报警阈值",
+          "attrValue": "temperatur2ProtectionThreshold",
+          "attrType": "text",
+          "value": 60,
+          "attrMin": 45,
+          "attrMax": 140,
+          "valueRange": [],
+          "unit": "℃"
+        },
+        {
+          "attrName": "温度3报警阈值",
+          "attrValue": "temperatur3ProtectionThreshold",
+          "attrType": "text",
+          "value": 60,
+          "attrMin": 45,
+          "attrMax": 140,
+          "valueRange": [],
+          "unit": "℃"
+        }
+      ]
+    },
+    {
+      "fieldName": "环境温度报警阈值设置",
+      "fieldValue": [
+        {
+          "attrName": "环境温度报警阈值",
+          "attrValue": "temperatur4ProtectionThreshold",
+          "attrType": "text",
+          "value": 60,
+          "attrMin": 45,
+          "attrMax": 140,
+          "valueRange": [],
+          "unit": "℃"
+        }
+      ]
+    },
+    {
+      "fieldName": "过流报警阈值设置",
+      "fieldValue": [
+        {
+          "attrName": "过流报警阈值",
+          "attrValue": "overCurrentAlarmValue",
+          "attrType": "text",
+          "value": 1200,
+          "attrMin": 1000,
+          "attrMax": 1400,
+          "valueRange": [],
+          "unit": "0.1%"
+        },
+        {
+          "attrName": "过流报警时间",
+          "attrValue": "overCurrentAlarmTime",
+          "attrType": "text",
+          "value": 50,
+          "attrMin": 1,
+          "attrMax": 600,
+          "valueRange": [],
+          "unit": "0.1S"
+        }
+      ]
+    },
+    {
+      "fieldName": "电压报警阈值设置",
+      "fieldValue": [
+        {
+          "attrName": "过压报警阈值",
+          "attrValue": "overVoltageAlarmValue",
+          "attrType": "text",
+          "value": 1200,
+          "attrMin": 1000,
+          "attrMax": 1400,
+          "valueRange": [],
+          "unit": "0.1%"
+        },
+        {
+          "attrName": "过压报警时间",
+          "attrValue": "overVoltageAlarmTime",
+          "attrType": "text",
+          "value": 50,
+          "attrMin": 1,
+          "attrMax": 600,
+          "valueRange": [],
+          "unit": "0.1S"
+        },
+        {
+          "attrName": "欠压报警阈值",
+          "attrValue": "underVoltageAlarmValue",
+          "attrType": "text",
+          "value": 800,
+          "attrMin": 600,
+          "attrMax": 1000,
+          "valueRange": [],
+          "unit": "0.1%"
+        },
+        {
+          "attrName": "欠压报警时间",
+          "attrValue": "underVoltageAlarmTime",
+          "attrType": "text",
+          "value": 50,
+          "attrMin": 1,
+          "attrMax": 600,
+          "valueRange": [],
+          "unit": "0.1S"
+        }
+      ]
+    },
+    {
+      "fieldName": "联动脱扣设置",
+      "fieldValue": [
+        {
+          "attrName": "联动脱扣",
+          "attrValue": "d01Association",
+          "attrType": "radio",
+          "value": 0,
+          "attrMin": null,
+          "attrMax": null,
+          "valueRange": [
+            {
+              "name": "否",
+              "value": 0
+            },
+            {
+              "name": "是",
+              "value": 1
+            }
+          ],
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "fieldName": "静音",
+      "fieldValue": [
+        {
+          "attrName": "静音",
+          "attrValue": "silencing",
+          "attrType": "radio",
+          "value": null,
+          "attrMin": null,
+          "attrMax": null,
+          "valueRange": [
+            {
+              "name": "否",
+              "value": null
+            },
+            {
+              "name": "是",
+              "value": 1
+            }
+          ],
+          "unit": ""
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.yelink.dfs.mapper.TargetMethodMapper">
+
+    <resultMap id="BaseResultMap" type="com.yelink.dfs.entity.target.TargetMethodEntity">
+        <result column="target_method_id" property="targetMethodId"/>
+        <result column="target_name" property="targetName"/>
+        <result column="model_type" property="modelType"/>
+        <result column="method_name" property="methodName"/>
+        <result column="method_cname" property="methodCname"/>
+        <result column="multiple_choice" property="multipleChoice"/>
+        <result column="has_frequency" property="hasFrequency"/>
+    </resultMap>
+
+
+    <sql id="select_content">
+        <if test="e.targetMethodId != null and e.targetMethodId != '' ">
+            AND t.target_method_id = #{e.targetMethodId}
+        </if>
+        <if test="e.targetName != null and e.targetName != '' ">
+            AND t.target_name = #{e.targetName}
+        </if>
+        <if test="e.modelType != null and e.modelType != '' ">
+            AND t.model_type = #{e.modelType}
+        </if>
+        <if test="e.methodName != null and e.methodName != '' ">
+            AND t.method_name = #{e.methodName}
+        </if>
+        <if test="e.methodCname != null and e.methodCname != '' ">
+            AND t.method_cname = #{e.methodCname}
+        </if>
+        <if test="e.multipleChoice != null and e.multipleChoice != '' ">
+            AND t.multiple_choice = #{e.multipleChoice}
+        </if>
+        <if test="e.hasFrequency != null and e.hasFrequency != '' ">
+            AND t.has_frequency = #{e.hasFrequency}
+        </if>
+    </sql>
+
+</mapper>

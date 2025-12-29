@@ -1,0 +1,42 @@
+package com.yelink.dfs.service.impl.target.metrics;
+
+import cn.hutool.core.collection.CollUtil;
+import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import com.yelink.dfs.entity.target.metrics.MetricsLineMaterialDefectDailyEntity;
+import com.yelink.dfs.mapper.target.metrics.MetricsLineMaterialDefectDailyMapper;
+import com.yelink.dfs.service.target.metrics.MetricsLineMaterialDefectDailyService;
+import lombok.AllArgsConstructor;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Propagation;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.util.List;
+import java.util.Map;
+import java.util.function.Function;
+import java.util.stream.Collectors;
+
+/**
+ * @author shiqidi
+ */
+@Service
+@AllArgsConstructor
+public class MetricsLineMaterialDefectDailyServiceImpl extends ServiceImpl<MetricsLineMaterialDefectDailyMapper, MetricsLineMaterialDefectDailyEntity> implements MetricsLineMaterialDefectDailyService {
+
+    @Override
+    @Transactional(propagation = Propagation.REQUIRES_NEW, rollbackFor = Exception.class)
+    public void saveOrUpdateBatchByUnique(List<MetricsLineMaterialDefectDailyEntity> results) {
+        Map<String, MetricsLineMaterialDefectDailyEntity> resultMap = results.stream().collect(Collectors.toMap(MetricsLineMaterialDefectDailyEntity::getUniCode, Function.identity()));
+        List<MetricsLineMaterialDefectDailyEntity> oldResults = this.lambdaQuery()
+                .in(MetricsLineMaterialDefectDailyEntity::getUniCode, resultMap.keySet())
+                .list();
+        if(CollUtil.isNotEmpty(oldResults)) {
+            oldResults.forEach(oldResult -> {
+                MetricsLineMaterialDefectDailyEntity newResult = resultMap.get(oldResult.getUniCode());
+                if(newResult != null) {
+                    newResult.setId(oldResult.getId());
+                }
+            });
+        }
+        saveOrUpdateBatch(results);
+    }
+}

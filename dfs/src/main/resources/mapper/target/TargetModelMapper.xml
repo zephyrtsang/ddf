@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.yelink.dfs.mapper.target.TargetModelMapper">
+
+    <resultMap id="BaseResultMap" type="com.yelink.dfs.entity.target.TargetModelEntity">
+        <result column="id" property="id"/>
+        <result column="target_name" property="targetName"/>
+        <result column="target_cnname" property="targetCnname"/>
+        <result column="model_id" property="modelId"/>
+        <result column="method_name" property="methodName"/>
+        <result column="method_cname" property="methodCname"/>
+        <result column="multiple_choice" property="multipleChoice"/>
+        <result column="frequency" property="frequency"/>
+        <result column="unit" property="unit"/>
+        <result column="alarm_level" property="alarmLevel"/>
+        <result column="alarm_type" property="alarmType"/>
+        <result column="alarm_des" property="alarmDes"/>
+        <result column="alarm_advice" property="alarmAdvice"/>
+        <result column="alarm_config" property="alarmConfig"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_time" property="updateTime"/>
+        <result column="is_threshold_setting" property="isThresholdSetting"/>
+        <result column="show_type" property="showType"/>
+        <result column="frequency_unit" property="frequencyUnit"/>
+        <result column="alarm_definition_code" property="alarmDefinitionCode"/>
+        <result column="run_target_status_formula" property="runTargetStatusFormula"/>
+        <result column="not_run_target_status_formula" property="notRunTargetStatusFormula"/>
+        <result column="stop_target_status_formula" property="stopTargetStatusFormula"/>
+    </resultMap>
+
+
+    <sql id="select_content">
+        <if test="e.tmId != null and e.tmId != '' ">
+            AND t.id = #{e.id}
+        </if>
+        <if test="e.targetName != null and e.targetName != '' ">
+            AND t.target_name = #{e.targetName}
+        </if>
+        <if test="e.targetCnname != null and e.targetCnname != '' ">
+            AND t.target_cnname = #{e.targetCnname}
+        </if>
+        <if test="e.modelId != null and e.modelId != '' ">
+            AND t.model_id = #{e.modelId}
+        </if>
+        <if test="e.methodName != null and e.methodName != '' ">
+            AND t.method_name = #{e.methodName}
+        </if>
+        <if test="e.methodCname != null and e.methodCname != '' ">
+            AND t.method_cname = #{e.methodCname}
+        </if>
+        <if test="e.multipleChoice != null and e.multipleChoice != '' ">
+            AND t.multiple_choice = #{e.multipleChoice}
+        </if>
+        <if test="e.frequency != null and e.frequency != '' ">
+            AND t.frequency = #{e.frequency}
+        </if>
+        <if test="e.unit != null and e.unit != '' ">
+            AND t.unit = #{e.unit}
+        </if>
+        <if test="e.alarmLevel != null and e.alarmLevel != '' ">
+            AND t.alarm_level = #{e.alarmLevel}
+        </if>
+        <if test="e.alarmType != null and e.alarmType != '' ">
+            AND t.alarm_type = #{e.alarmType}
+        </if>
+        <if test="e.alarmDes != null and e.alarmDes != '' ">
+            AND t.alarm_des = #{e.alarmDes}
+        </if>
+        <if test="e.alarmAdvice != null and e.alarmAdvice != '' ">
+            AND t.alarm_advice = #{e.alarmAdvice}
+        </if>
+        <if test="e.alarmConfig != null and e.alarmConfig != '' ">
+            AND t.alarm_config = #{e.alarmConfig}
+        </if>
+        <if test="e.createTime != null and e.createTime != '' ">
+            AND t.create_time = #{e.createTime}
+        </if>
+        <if test="e.updateTime != null and e.updateTime != '' ">
+            AND t.update_time = #{e.updateTime}
+        </if>
+        <if test="e.isThresholdSetting != null and e.isThresholdSetting != '' ">
+            AND t.is_threshold_setting = #{e.isThresholdSetting}
+        </if>
+        <if test="e.showType != null and e.showType != '' ">
+            AND t.show_type = #{e.showType}
+        </if>
+        <if test="e.frequencyUnit != null and e.frequencyUnit != '' ">
+            AND t.frequency_unit = #{e.frequencyUnit}
+        </if>
+        <if test="e.alarmDefinitionCode != null and e.alarmDefinitionCode != '' ">
+            AND t.alarm_definition_code = #{e.alarmDefinitionCode}
+        </if>
+        <if test="e.runTargetStatusFormula != null and e.runTargetStatusFormula != '' ">
+            AND t.run_target_status_formula = #{e.runTargetStatusFormula}
+        </if>
+        <if test="e.notRunTargetStatusFormula != null and e.notRunTargetStatusFormula != '' ">
+            AND t.not_run_target_status_formula = #{e.notRunTargetStatusFormula}
+        </if>
+        <if test="e.stopTargetStatusFormula != null and e.stopTargetStatusFormula != '' ">
+            AND t.stop_target_status_formula = #{e.stopTargetStatusFormula}
+        </if>
+    </sql>
+
+    <select id="getConstantTargetList" resultType="java.lang.String">
+        select target_name from dfs_target_model where model_id=#{modelId} and frequency=0
+    </select>
+
+
+</mapper>

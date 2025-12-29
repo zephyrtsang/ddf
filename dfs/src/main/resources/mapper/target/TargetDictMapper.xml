@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.yelink.dfs.mapper.TargetDictMapper">
+
+    <resultMap id="BaseResultMap" type="com.yelink.dfs.entity.target.TargetDictEntity">
+        <result column="id" property="id"/>
+        <result column="target_name" property="targetName"/>
+        <result column="target_cnname" property="targetCnname"/>
+        <result column="model_type" property="modelType"/>
+        <result column="alarm_config" property="alarmConfig"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_time" property="updateTime"/>
+        <result column="target_type" property="targetType"/>
+        <result column="is_threshold_setting" property="isThresholdSetting"/>
+        <result column="unit" property="unit"/>
+    </resultMap>
+
+
+    <sql id="select_content">
+        <if test="e.id != null and e.id != '' ">
+            AND t.id = #{e.id}
+        </if>
+        <if test="e.unit != null and e.unit != '' ">
+            AND t.unit = #{e.unit}
+        </if>
+        <if test="e.targetName != null and e.targetName != '' ">
+            AND t.target_name = #{e.targetName}
+        </if>
+        <if test="e.targetType != null and e.targetType != '' ">
+            AND t.target_type = #{e.targetType}
+        </if>
+        <if test="e.targetCnname != null and e.targetCnname != '' ">
+            AND t.target_cnname = #{e.targetCnname}
+        </if>
+        <if test="e.modelType != null and e.modelType != '' ">
+            AND t.model_type = #{e.modelType}
+        </if>
+        <if test="e.alarmConfig != null and e.alarmConfig != '' ">
+            AND t.alarm_config = #{e.alarmConfig}
+        </if>
+        <if test="e.createTime != null and e.createTime != '' ">
+            AND t.create_time = #{e.createTime}
+        </if>
+        <if test="e.updateTime != null and e.updateTime != '' ">
+            AND t.update_time = #{e.updateTime}
+        </if>
+        <if test="e.isThresholdSetting != null and e.isThresholdSetting != '' ">
+            AND t.is_threshold_setting = #{e.isThresholdSetting}
+        </if>
+    </sql>
+
+</mapper>

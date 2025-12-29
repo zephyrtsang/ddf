@@ -1,0 +1,79 @@
+{
+  "YL-MCD001LRA": [
+    {
+      "fieldName": "A相电流",
+      "fieldValue": [
+        {
+          "attrName": "A相电流上限",
+          "attrValue": "IaUpperLimit",
+          "value": 1000,
+          "attrType": "text",
+          "attrMin": 0,
+          "attrMax": 10000,
+          "valueRange": [],
+          "unit": "A"
+        },
+        {
+          "attrName": "A相电流下限",
+          "attrValue": "IaLowerLimit",
+          "attrType": "text",
+          "value": 0.01,
+          "attrMin": 0,
+          "attrMax": 10000,
+          "valueRange": [],
+          "unit": "A"
+        }
+      ]
+    },
+    {
+      "fieldName": "B相电流",
+      "fieldValue": [
+        {
+          "attrName": "B相电流上限",
+          "attrValue": "IbUpperLimit",
+          "attrType": "text",
+          "value": 1000,
+          "attrMin": 0,
+          "attrMax": 10000,
+          "valueRange": [],
+          "unit": "A"
+        },
+        {
+          "attrName": "B相电流下限",
+          "attrValue": "IbLowerLimit",
+          "attrType": "text",
+          "value": 0.01,
+          "attrMin": 0,
+          "attrMax": 10000,
+          "valueRange": [],
+          "unit": "A"
+        }
+      ]
+    },
+    {
+      "fieldName": "C相电流",
+      "fieldValue": [
+        {
+          "attrName": "C相电流上限",
+          "attrValue": "IcUpperLimit",
+          "attrType": "text",
+          "value": 1000,
+          "attrMin": 0,
+          "attrMax": 10000,
+          "valueRange": [],
+          "unit": "A"
+        },
+        {
+          "attrName": "C相电流下限",
+          "attrValue": "IcLowerLimit",
+          "attrType": "text",
+          "value": 0.01,
+          "attrMin": 0,
+          "attrMax": 10000,
+          "valueRange": [],
+          "unit": "A"
+        }
+      ]
+    }
+  ]
+}

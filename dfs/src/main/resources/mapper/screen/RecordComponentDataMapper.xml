@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.yelink.dfs.mapper.screen.RecordComponentDataMapper">
+
+	<resultMap id="BaseResultMap" type="com.yelink.dfs.entity.screen.RecordComponentDataEntity">
+		    <result column="id" property="id" />
+		    <result column="name" property="name" />
+		    <result column="data" property="data" />
+		    <result column="time" property="time" />
+	</resultMap>
+
+	
+	<sql id="select_content">	
+				<if test="e.id != null and e.id != '' ">
+					AND t.id = #{e.id}
+				</if>
+				<if test="e.name != null and e.name != '' ">
+					AND t.name = #{e.name}
+				</if>
+				<if test="e.data != null and e.data != '' ">
+					AND t.data = #{e.data}
+				</if>
+				<if test="e.time != null and e.time != '' ">
+					AND t.time = #{e.time}
+				</if>
+	</sql>
+
+</mapper>

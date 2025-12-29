@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.yelink.dfs.mapper.order.OrderProcedureFinishMapper">
+
+    <insert id="saveOrUpdateRecord">
+        INSERT INTO dfs_order_procedure_finish(order_number, craft_procedure_id, finish_sum)
+        VALUES (#{productOrderNumber}, #{craftProcedureId}, #{finishSum})
+            ON DUPLICATE KEY UPDATE finish_sum = #{finishSum};
+    </insert>
+
+    <insert id="batchInsertOrUpdate">
+        INSERT INTO dfs_order_procedure_finish(order_number, craft_procedure_id, finish_sum)
+        VALUES
+        <foreach collection="list" item="item" separator=",">
+            (#{item.orderNumber}, #{item.craftProcedureId}, #{item.finishSum})
+        </foreach>
+        ON DUPLICATE KEY UPDATE finish_sum = VALUES(finish_sum)
+    </insert>
+
+</mapper>

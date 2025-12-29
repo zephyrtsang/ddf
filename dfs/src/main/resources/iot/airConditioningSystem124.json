@@ -1,0 +1,40 @@
+{
+  "job": {
+    "setting": {
+      "speed": {
+        "byte": 1048576
+      }
+    },
+    "content": [
+      {
+        "reader": {
+          "name": "mysqlreader",
+          "parameter": {
+            "username": "root",
+            "password": "yelink123",
+            "connection": [
+              {
+                "querySql": [
+                "select CreatTime as creatTime,P10 as carbonAdjustingRoomHumidity,P11 as carbonAdjustingRoomTemperature,P12 as rawMaterialsRoomHumidity,P13 as rawMaterialsRoomTemperature,P14 as weighingRoomHumidity,P15 as weighingRoomTemperature,P18 as configRoomTwoHumidity,P19 as configRoomTwoTemperature,P22 as configRoomOneHumidity,P23 as configRoomOneTemperature,P26 as canningRoomOneHumidity,P27 as canningRoomOneTemperature,P29 as washingDryingRoomOneHumidity,P30 as washingDryingRoomOneTemperature,P36 as washingDryingRoomTwoHumidity,P37 as washingDryingRoomTwoTemperature,P42 as canningRoomTwoHumidity,P43 as canningRoomTwoTemperature,P44 as dehumidificationRoomHumidity,P45 as dehumidificationRoomTemperature,P48 as sterilizationRoomHumidity,P49 as sterilizationRoomTemperature,P50 as labelRoomHumidity,P51 as labelRoomTemperature,P52 as deviceRoomHumidity,P53 as deviceRoomTemperature,P54 as finishedProductHumidity,P55 as finishedProductTemperature,P56 as privateRoomHumidity,P57 as privateRoomTemperature from t_datalog124_hour order by id desc limit 1;"
+              ],
+                "jdbcUrl": [
+                  "jdbc:mysql://192.168.103.61:3306/factory?useUnicode=true&characterEncoding=utf-8&allowMultiQueries=true&serverTimezone=GMT%2B8"
+                ]
+              }
+            ]
+          }
+        },
+        "writer": {
+          "name": "kafkawriter",
+          "parameter": {
+            "bootstrapServers": "192.168.101.160:9092",
+            "notTopicCreate":true,
+            "writeSize": 1000,
+            "dataType": "mark",
+            "fieldList": "creatTime,carbonAdjustingRoomHumidity,carbonAdjustingRoomTemperature,rawMaterialsRoomHumidity,rawMaterialsRoomTemperature,weighingRoomHumidity,weighingRoomTemperature,configRoomTwoHumidity,configRoomTwoTemperature,configRoomOneHumidity,configRoomOneTemperature,canningRoomOneHumidity,canningRoomOneTemperature,washingDryingRoomOneHumidity,washingDryingRoomOneTemperature,washingDryingRoomTwoHumidity,washingDryingRoomTwoTemperature,canningRoomTwoHumidity,canningRoomTwoTemperature,dehumidificationRoomHumidity,dehumidificationRoomTemperature,sterilizationRoomHumidity,sterilizationRoomTemperature,labelRoomHumidity,labelRoomTemperature,deviceRoomHumidity,deviceRoomTemperature,finishedProductHumidity,finishedProductTemperature,privateRoomHumidity,privateRoomTemperature"
+          }
+        }
+      }
+    ]
+  }
+}

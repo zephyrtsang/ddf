@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.yelink.dfs.mapper.common.config.FormFieldRuleConfigMapper">
+
+    <select id="getList" resultType="com.yelink.dfscommon.entity.dfs.FormFieldRuleConfigEntity">
+        select form.* from dfs_form_field_rule_config form
+        <if test="sql != null and sql != ''">
+            ${sql}
+        </if>
+    </select>
+
+    <insert id="batchAddMaterialBaseFieldRule">
+        INSERT INTO dfs_form_field_rule_config (route, full_path_code, field_name_full_path_code, field_code, is_show, is_need, is_edit, is_scan, show_gray, need_gray, edit_gray, input_gray, value_gray, default_value_gray, rules_gray, scan_gray, sort, is_overall, module_code, is_dynamic_add)
+        VALUES
+        (#{route}, #{fullPathCode}, #{fieldNameFullPathCode}, 'name', 1, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 'materialBaseField', 0),
+        (#{route}, #{fullPathCode}, #{fieldNameFullPathCode}, 'sortName', 1, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 'materialBaseField', 0),
+        (#{route}, #{fullPathCode}, #{fieldNameFullPathCode}, 'typeName', 1, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 'materialBaseField', 0),
+        (#{route}, #{fullPathCode}, #{fieldNameFullPathCode}, 'state', 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 'materialBaseField', 0),
+        (#{route}, #{fullPathCode}, #{fieldNameFullPathCode}, 'comp', 1, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 'materialBaseField', 0),
+        (#{route}, #{fullPathCode}, #{fieldNameFullPathCode}, 'level', 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 'materialBaseField', 0),
+        (#{route}, #{fullPathCode}, #{fieldNameFullPathCode}, 'version', 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 'materialBaseField', 0),
+        (#{route}, #{fullPathCode}, #{fieldNameFullPathCode}, 'isBatchMag', 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 'materialBaseField', 0),
+        (#{route}, #{fullPathCode}, #{fieldNameFullPathCode}, 'isSupportCodeManage', 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 'materialBaseField', 0),
+        (#{route}, #{fullPathCode}, #{fieldNameFullPathCode}, 'isAuxiliaryMaterial', 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 'materialBaseField', 0),
+        (#{route}, #{fullPathCode}, #{fieldNameFullPathCode}, 'isDoubleUnit', 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 'materialBaseField', 0),
+        (#{route}, #{fullPathCode}, #{fieldNameFullPathCode}, 'editorName', 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 'materialBaseField', 0),
+        (#{route}, #{fullPathCode}, #{fieldNameFullPathCode}, 'createByNickname', 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 'materialBaseField', 0),
+        (#{route}, #{fullPathCode}, #{fieldNameFullPathCode}, 'createTime', 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 'materialBaseField', 0),
+        (#{route}, #{fullPathCode}, #{fieldNameFullPathCode}, 'updateByName', 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 'materialBaseField', 0),
+        (#{route}, #{fullPathCode}, #{fieldNameFullPathCode}, 'updateTime', 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 'materialBaseField', 0),
+        (#{route}, #{fullPathCode}, #{fieldNameFullPathCode}, 'unit', 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 'materialBaseField', 0),
+        (#{route}, #{fullPathCode}, #{fieldNameFullPathCode}, 'qualityLevel', 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 'materialBaseField', 0),
+        (#{route}, #{fullPathCode}, #{fieldNameFullPathCode}, 'unitNumerator', 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 'materialBaseField', 0),
+        (#{route}, #{fullPathCode}, #{fieldNameFullPathCode}, 'unitDenominator', 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 'materialBaseField', 0),
+        (#{route}, #{fullPathCode}, #{fieldNameFullPathCode}, 'standard', 1, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 'materialBaseField', 0),
+        (#{route}, #{fullPathCode}, #{fieldNameFullPathCode}, 'remark', 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 'materialBaseField', 0),
+        (#{route}, #{fullPathCode}, #{fieldNameFullPathCode}, 'drawingNumber', 1, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 'materialBaseField', 0),
+        (#{route}, #{fullPathCode}, #{fieldNameFullPathCode}, 'materialPrice', 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 'materialBaseField', 0),
+        (#{route}, #{fullPathCode}, #{fieldNameFullPathCode}, 'loseRate', 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 'materialBaseField', 0),
+        (#{route}, #{fullPathCode}, #{fieldNameFullPathCode}, 'rawMaterial', 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 'materialBaseField', 0),
+        (#{route}, #{fullPathCode}, #{fieldNameFullPathCode}, 'nameEnglish', 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 'materialBaseField', 0),
+        (#{route}, #{fullPathCode}, #{fieldNameFullPathCode}, 'minimumProductionLot', 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 'materialBaseField', 0),
+        (#{route}, #{fullPathCode}, #{fieldNameFullPathCode}, 'factoryModel', 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 'materialBaseField', 0),
+        (#{route}, #{fullPathCode}, #{fieldNameFullPathCode}, 'customFieldOne', 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 'materialExtendField', 0),
+        (#{route}, #{fullPathCode}, #{fieldNameFullPathCode}, 'customFieldTwo', 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 'materialExtendField', 0),
+        (#{route}, #{fullPathCode}, #{fieldNameFullPathCode}, 'customFieldThree', 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 'materialExtendField', 0),
+        (#{route}, #{fullPathCode}, #{fieldNameFullPathCode}, 'customFieldFour', 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 'materialExtendField', 0),
+        (#{route}, #{fullPathCode}, #{fieldNameFullPathCode}, 'customFieldFive', 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 'materialExtendField', 0),
+        (#{route}, #{fullPathCode}, #{fieldNameFullPathCode}, 'customFieldSix', 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 'materialExtendField', 0),
+        (#{route}, #{fullPathCode}, #{fieldNameFullPathCode}, 'customFieldSeven', 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 'materialExtendField', 0),
+        (#{route}, #{fullPathCode}, #{fieldNameFullPathCode}, 'customFieldEight', 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 'materialExtendField', 0),
+        (#{route}, #{fullPathCode}, #{fieldNameFullPathCode}, 'customFieldNine', 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 'materialExtendField', 0),
+        (#{route}, #{fullPathCode}, #{fieldNameFullPathCode}, 'customFieldTen', 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 'materialExtendField', 0),
+        (#{route}, #{fullPathCode}, #{fieldNameFullPathCode}, 'customFieldEleven', 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 'materialExtendField', 0);
+    </insert>
+
+    <select id="selectDistinctPathCodesByRoute" resultType="com.yelink.dfscommon.entity.dfs.FormFieldRuleConfigEntity">
+        SELECT DISTINCT full_path_code AS fullPathCode, field_name_full_path_code AS fieldNameFullPathCode
+        FROM dfs_form_field_rule_config
+        WHERE route = #{route}
+    </select>
+
+</mapper>

@@ -1,0 +1,279 @@
+{
+  "YL-DTU001LRA": [
+    {
+      "fieldName": "A相电流",
+      "fieldValue": [
+        {
+          "attrName": "A相电流上限",
+          "attrValue": "IaUpperLimit",
+          "value": 0,
+          "attrType": "text",
+          "attrMin": 0,
+          "attrMax": 10000,
+          "valueRange": [],
+          "unit": "A"
+        },
+        {
+          "attrName": "A相电流下限",
+          "attrValue": "IaLowerLimit",
+          "attrType": "text",
+          "value": 0,
+          "attrMin": 0,
+          "attrMax": 10000,
+          "valueRange": [],
+          "unit": "A"
+        }
+      ]
+    },
+    {
+      "fieldName": "B相电流",
+      "fieldValue": [
+        {
+          "attrName": "B相电流上限",
+          "attrValue": "IbUpperLimit",
+          "attrType": "text",
+          "value": 0,
+          "attrMin": 0,
+          "attrMax": 10000,
+          "valueRange": [],
+          "unit": "A"
+        },
+        {
+          "attrName": "B相电流下限",
+          "attrValue": "IbLowerLimit",
+          "attrType": "text",
+          "value": 0,
+          "attrMin": 0,
+          "attrMax": 10000,
+          "valueRange": [],
+          "unit": "A"
+        }
+      ]
+    },
+    {
+      "fieldName": "C相电流",
+      "fieldValue": [
+        {
+          "attrName": "C相电流上限",
+          "attrValue": "IcUpperLimit",
+          "attrType": "text",
+          "value": 0,
+          "attrMin": 0,
+          "attrMax": 10000,
+          "valueRange": [],
+          "unit": "A"
+        },
+        {
+          "attrName": "C相电流下限",
+          "attrValue": "IcLowerLimit",
+          "attrType": "text",
+          "value": 0,
+          "attrMin": 0,
+          "attrMax": 10000,
+          "valueRange": [],
+          "unit": "A"
+        }
+      ]
+    },
+    {
+      "fieldName": "剩余电流测量",
+      "fieldValue": [
+        {
+          "attrName": "剩余电流测量值上限",
+          "attrValue": "ItUpperLimit",
+          "attrType": "text",
+          "value": 0,
+          "attrMin": 0,
+          "attrMax": 10000,
+          "valueRange": [],
+          "unit": "mA"
+        },
+        {
+          "attrName": "剩余电流测量值下限",
+          "attrValue": "ItLowerLimit",
+          "attrType": "text",
+          "value": 0,
+          "attrMin": 0,
+          "attrMax": 10000,
+          "valueRange": [],
+          "unit": "mA"
+        }
+      ]
+    },
+    {
+      "fieldName": "A相电压",
+      "fieldValue": [
+        {
+          "attrName": "A相电压上限",
+          "attrValue": "UaUpperLimit",
+          "attrType": "text",
+          "value": 0,
+          "attrMin": 0,
+          "attrMax": 10000,
+          "valueRange": [],
+          "unit": "V"
+        },
+        {
+          "attrName": "A相电压下限",
+          "attrValue": "UaLowerLimit",
+          "attrType": "text",
+          "value": 0,
+          "attrMin": 0,
+          "attrMax": 10000,
+          "valueRange": [],
+          "unit": "V"
+        }
+      ]
+    },
+    {
+      "fieldName": "B相电压",
+      "fieldValue": [
+        {
+          "attrName": "B相电压上限",
+          "attrValue": "UbUpperLimit",
+          "attrType": "text",
+          "value": 0,
+          "attrMin": 0,
+          "attrMax": 10000,
+          "valueRange": [],
+          "unit": "V"
+        },
+        {
+          "attrName": "B相电压下限",
+          "attrValue": "UbLowerLimit",
+          "attrType": "text",
+          "value": 0,
+          "attrMin": 0,
+          "attrMax": 10000,
+          "valueRange": [],
+          "unit": "V"
+        }
+      ]
+    },
+    {
+      "fieldName": "C相电压",
+      "fieldValue": [
+        {
+          "attrName": "C相电压上限",
+          "attrValue": "UcUpperLimit",
+          "attrType": "text",
+          "value": 0,
+          "attrMin": 0,
+          "attrMax": 10000,
+          "valueRange": [],
+          "unit": "V"
+        },
+        {
+          "attrName": "C相电压下限",
+          "attrValue": "UcLowerLimit",
+          "attrType": "text",
+          "value": 0,
+          "attrMin": 0,
+          "attrMax": 10000,
+          "valueRange": [],
+          "unit": "V"
+        }
+      ]
+    },
+    {
+      "fieldName": "温度1",
+      "fieldValue": [
+        {
+          "attrName": "温度1测量值上限",
+          "attrValue": "TaUpperLimit",
+          "attrType": "text",
+          "value": 0,
+          "attrMin": 0,
+          "attrMax": 10000,
+          "valueRange": [],
+          "unit": "℃"
+        },
+        {
+          "attrName": "温度1测量值下限",
+          "attrValue": "TaLowerLimit",
+          "attrType": "text",
+          "value": 0,
+          "attrMin": 0,
+          "attrMax": 10000,
+          "valueRange": [],
+          "unit": "℃"
+        }
+      ]
+    },
+    {
+      "fieldName": "温度2",
+      "fieldValue": [
+        {
+          "attrName": "温度2测量值上限",
+          "attrValue": "TbUpperLimit",
+          "attrType": "text",
+          "value": 0,
+          "attrMin": 0,
+          "attrMax": 10000,
+          "valueRange": [],
+          "unit": "℃"
+        },
+        {
+          "attrName": "温度2测量值下限",
+          "attrValue": "TbLowerLimit",
+          "attrType": "text",
+          "value": 0,
+          "attrMin": 0,
+          "attrMax": 10000,
+          "valueRange": [],
+          "unit": "℃"
+        }
+      ]
+    },
+    {
+      "fieldName": "温度3",
+      "fieldValue": [
+        {
+          "attrName": "温度3测量值上限",
+          "attrValue": "TcUpperLimit",
+          "attrType": "text",
+          "value": 0,
+          "attrMin": 0,
+          "attrMax": 10000,
+          "valueRange": [],
+          "unit": "℃"
+        },
+        {
+          "attrName": "温度3测量值下限",
+          "attrValue": "TcLowerLimit",
+          "attrType": "text",
+          "value": 0,
+          "attrMin": 0,
+          "attrMax": 10000,
+          "valueRange": [],
+          "unit": "℃"
+        }
+      ]
+    },
+    {
+      "fieldName": "温度4",
+      "fieldValue": [
+        {
+          "attrName": "温度4测量值上限",
+          "attrValue": "TtUpperLimit",
+          "attrType": "text",
+          "value": 0,
+          "attrMin": 0,
+          "attrMax": 10000,
+          "valueRange": [],
+          "unit": "℃"
+        },
+        {
+          "attrName": "温度4测量值下限",
+          "attrValue": "TtLowerLimit",
+          "attrType": "text",
+          "value": 0,
+          "attrMin": 0,
+          "attrMax": 10000,
+          "valueRange": [],
+          "unit": "℃"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "type": "以下为设备/工位类型，填入的值可以为device/facilitiesType，目前只兼容device场景",
+  "type": "device",
+  "instance_code": "以下为具体实例编号，请填写具体的实例编号,可填写多个设备编号，需按逗号分隔。比如：'code1,code2'",
+  "instance_code": "1"
+}

@@ -1,0 +1,83 @@
+package com.yelink.dfs.open.v1.material.dto;
+
+import com.baomidou.mybatisplus.annotation.TableField;
+import io.swagger.v3.oas.annotations.media.Schema;
+import jakarta.validation.constraints.NotBlank;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Data;
+import lombok.EqualsAndHashCode;
+import lombok.NoArgsConstructor;
+import lombok.ToString;
+
+/**
+ * 物料sku关联表
+ *
+ * @author zhuangweiqin
+ * @Date 2021-04-14 14:20
+ */
+@EqualsAndHashCode(callSuper = false)
+@Data
+@Builder
+@ToString
+@AllArgsConstructor
+@NoArgsConstructor
+public class MaterialAuxiliaryAttrSkuInsertDTO {
+
+    /**
+     * 物料编码
+     */
+    @Schema(description = "物料编码", requiredMode = Schema.RequiredMode.REQUIRED)
+    @NotBlank(message = "物料编码不能为空")
+    @TableField(value = "material_code")
+    private String materialCode;
+
+    /**
+     * 特征参数编号
+     */
+    @Schema(description = "特征参数编号", requiredMode = Schema.RequiredMode.REQUIRED)
+    @NotBlank(message = "特征参数编号不能为空")
+    @TableField(value = "auxiliary_attr_code")
+    private String auxiliaryAttrCode;
+
+    /**
+     * 特征参数名称
+     */
+    @Schema(description = "特征参数名称", requiredMode = Schema.RequiredMode.REQUIRED)
+    @NotBlank(message = "特征参数名称不能为空")
+    @TableField(value = "auxiliary_attr_name")
+    private String auxiliaryAttrName;
+
+
+    /**
+     * 特征值编码
+     */
+    @Schema(description = "特征值编码", requiredMode = Schema.RequiredMode.REQUIRED)
+    @NotBlank(message = "特征值编码不能为空")
+    @TableField(value = "value_code")
+    private String valueCode;
+
+    /**
+     * 特征值名称
+     */
+    @Schema(description = "特征值名称", requiredMode = Schema.RequiredMode.REQUIRED)
+    @NotBlank(message = "特征值名称不能为空")
+    @TableField(value = "value_name")
+    private String valueName;
+
+    ///**
+    // * 创建人
+    // */
+    //@Schema(description = "创建人")
+    //@TableField(value = "create_by")
+    //private String createBy;
+    //
+    ///**
+    // * 创建时间
+    // */
+    //@Schema(description = "创建时间")
+    //@TableField(value = "create_time")
+    //@JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss", timezone = "GMT+8")
+    //private Date createTime;
+
+}

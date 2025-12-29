@@ -1,0 +1,58 @@
+package com.yelink.dfs.open.v1.notice.dto;
+
+import com.baomidou.mybatisplus.annotation.TableField;
+import io.swagger.v3.oas.annotations.media.Schema;
+import jakarta.validation.constraints.NotBlank;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Data;
+import lombok.EqualsAndHashCode;
+import lombok.NoArgsConstructor;
+import lombok.ToString;
+
+/**
+ * @author zhuangweiqin
+ * @Date 2021-08-04 17:44
+ */
+@EqualsAndHashCode(callSuper = false)
+@Data
+@Builder
+@ToString
+@AllArgsConstructor
+@NoArgsConstructor
+public class NoticeFieldInfoInsertDTO {
+
+    private static final long serialVersionUID = 1L;
+
+    /**
+     * 字段编号
+     */
+    @Schema(description = "字段编号", requiredMode = Schema.RequiredMode.REQUIRED)
+    @TableField(value = "code")
+    @NotBlank(message = "字段编号不能为空")
+    private String code;
+
+    /**
+     * 字段名称
+     */
+    @Schema(description = "字段名称", requiredMode = Schema.RequiredMode.REQUIRED)
+    @TableField(value = "name")
+    @NotBlank(message = "字段名称不能为空")
+    private String name;
+
+    /**
+     * 字段替代符
+     */
+    @Schema(description = "字段替代符", requiredMode = Schema.RequiredMode.REQUIRED)
+    @TableField(value = "placeholder")
+    @NotBlank(message = "字段替代符不能为空")
+    private String placeholder;
+
+    /**
+     * 是否为系统字段
+     */
+    @Schema(description = "是否为系统字段")
+    @TableField(value = "is_sys_field")
+    private Boolean isSysField;
+
+}
